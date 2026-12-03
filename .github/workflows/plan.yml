@@ -125,7 +125,7 @@ jobs:
       # kubeconform, policy, checkov) still runs.
       - name: configure AWS credentials
         if: github.actor != 'dependabot[bot]' && vars.PLATFORM_DEPLOYED != 'false'
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
           role-session-name: boutique-plan-${{ github.run_id }}
@@ -183,7 +183,7 @@ jobs:
 
       - name: checkov (IaC scan)
         if: github.actor != 'dependabot[bot]'
-        uses: bridgecrewio/checkov-action@6f26dc90000b74feb589a906cdfae540f5119895 # v12.3134.0
+        uses: bridgecrewio/checkov-action@6af769058023f4615614ef5304e7c909e8937bda # v12.3148.0
         continue-on-error: true
         with:
           directory: .
